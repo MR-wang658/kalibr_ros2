@@ -123,14 +123,14 @@ source install/setup.bash
 #### 单相机标定 | Single Camera
 ```bash
 # 录制数据 | Record data
-ros2 bag record /cam0/image_raw -o camera_bag
+ros2 bag record /camera/color/image_raw -o camera_bag
 
 # 运行标定 | Run calibration
 ros2 run kalibr_imu_camera kalibr_calibrate_cameras \
-  --bag camera_bag \
-  --topics /cam0/image_raw \
+  --bag ~/code/kalibr_ros2/camera_bag \
+  --topics /camera/color/image_raw \
   --models pinhole-radtan \
-  --target aprilgrid.yaml \
+  --target checkerboard.yaml \
   --show-extraction
 
 # 或使用launch文件 | Or use launch file
@@ -144,12 +144,12 @@ ros2 launch kalibr_imu_camera calibrate_cameras.launch.py \
 #### 多相机标定 | Multi-Camera System
 ```bash
 # 录制数据 | Record data
-ros2 bag record /cam0/image_raw /cam1/image_raw -o camera_bag
+ros2 bag record /camera/color/image_raw -o camera_bag
 
 # 运行标定 | Run calibration
 ros2 run kalibr_imu_camera kalibr_calibrate_cameras \
   --bag camera_bag \
-  --topics /cam0/image_raw /cam1/image_raw \
+  --topics /camera/color/image_raw \
   --models pinhole-radtan pinhole-radtan \
   --target aprilgrid.yaml \
   --show-extraction
@@ -332,7 +332,7 @@ graph TD
    # 录制 | Record
    ros2 bag record /cam0/image_raw /imu0/data -o imu_camera_bag
    
-   # 标定 | Calibrate
+   # 标定 | Calibrate.
    ros2 run kalibr_imu_camera kalibr_calibrate_imu_camera \
      --bag imu_camera_bag \
      --cams camchain-TIMESTAMP.yaml \

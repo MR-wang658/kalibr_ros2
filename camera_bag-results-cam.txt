@@ -1,0 +1,21 @@
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/camera/color/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.DistortedPinholeCameraGeometry'>
+    distortion: [ 0.0178888  -0.05434768  0.00059867  0.00124062] +- [0.00631632 0.01531173 0.00086427 0.00109724]
+    projection: [456.82158364 456.4415437  323.56803817 241.88560539] +- [2.11988273 2.10909708 1.41818263 1.50084621]
+    reprojection error: [-0.000002, -0.000000] +- [0.156777, 0.145090]
+
+
+
+Target configuration
+====================
+
+  Type: checkerboard
+  Rows
+    Count: 8
+    Distance: 0.015 [m]
+  Cols
+    Count: 11
+    Distance: 0.015 [m]

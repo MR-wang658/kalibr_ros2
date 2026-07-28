@@ -1,0 +1,5 @@
+target_type: 'checkerboard'
+targetCols: 11          # 横向内角点数，按你实际板子改
+targetRows: 8          # 纵向内角点数，按你实际板子改
+rowSpacingMeters: 0.0150   # 行方向格子边长，单位米
+colSpacingMeters: 0.0150   # 列方向格子边长，单位米
